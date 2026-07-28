@@ -3,6 +3,11 @@
   "version": "2.2.0-2",
   "description": "A fork of `graphlibrary` with individual lodash-es imports; exported as ES modules",
   "author": "Nikita Rokotyan (nikita@f5.com)",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
   "main": "dist/index.js",
   "module": "dist/index.js",
   "browser": "dist/index.js",

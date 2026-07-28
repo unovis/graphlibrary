@@ -1,12 +1,16 @@
+import { createRequire } from 'module'
+
 import commonjs from 'rollup-plugin-commonjs'
 import resolve from 'rollup-plugin-node-resolve'
 import { terser } from 'rollup-plugin-terser'
 
-import pkg from './package.json'
+// The package is `"type": "module"`, so this config is loaded as native ESM,
+// where JSON cannot be imported with a plain `import`.
+const pkg = createRequire(import.meta.url)('./package.json')
 
 const externals = [
   ...Object.keys(pkg.dependencies || {}),
-  ...Object.keys(pkg.peerDependencies || {}),
+  ...Object.keys(pkg.peerDependencies || {})
 ]
 
 const regexesOfPackages = externals // To prevent having node_modules in the build files
@@ -16,8 +20,8 @@ const plugins = [
   commonjs(),
   resolve({
     extensions: ['.js'],
-    mainFields: ['jsnext:main', 'module', 'main', 'browser'],
-  }),
+    mainFields: ['jsnext:main', 'module', 'main', 'browser']
+  })
 ]
 
 export default [
@@ -29,9 +33,9 @@ export default [
       sourcemap: true,
       format: 'esm',
       preserveModules: true,
-      preserveModulesRoot: './lib',
+      preserveModulesRoot: './lib'
     },
-    plugins,
+    plugins
   },
   {
     input: 'lib/index.js',
@@ -40,8 +44,8 @@ export default [
       sourcemap: true,
       format: 'umd',
       name: 'dagre',
-      plugins: [terser()],
+      plugins: [terser()]
     },
-    plugins,
-  },
+    plugins
+  }
 ]

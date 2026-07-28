@@ -532,14 +532,14 @@ describe('Graph', function () {
 
   describe('isLeaf', function () {
     it('returns false for connected node in undirected graph', function () {
-      g = new Graph({directed: false})
+      g = new Graph({ directed: false })
       g.setNode('a')
       g.setNode('b')
       g.setEdge('a', 'b')
       expect(g.isLeaf('b')).to.equal(false)
     })
     it('returns true for an unconnected node in undirected graph', function () {
-      g = new Graph({directed: false})
+      g = new Graph({ directed: false })
       g.setNode('a')
       expect(g.isLeaf('a')).to.equal(true)
     })

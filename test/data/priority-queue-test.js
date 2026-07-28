@@ -1,7 +1,8 @@
 /* eslint-env mocha */
 const _ = require('lodash')
 const expect = require('../chai').expect
-const PriorityQueue = require('../../lib/data/priority-queue')
+// `lib/` is ESM, so `require()` hands back the module namespace, not the default export.
+const PriorityQueue = require('../../lib/data/priority-queue.js').default
 
 describe('data.PriorityQueue', function () {
   var pq

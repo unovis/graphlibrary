@@ -1,8 +1,8 @@
 import { createRequire } from 'module'
 
+import terser from '@rollup/plugin-terser'
 import commonjs from 'rollup-plugin-commonjs'
 import resolve from 'rollup-plugin-node-resolve'
-import { terser } from 'rollup-plugin-terser'
 
 // The package is `"type": "module"`, so this config is loaded as native ESM,
 // where JSON cannot be imported with a plain `import`.
